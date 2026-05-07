@@ -1,0 +1,28 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E1 Page Basica</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">JD Edwards EnterpriseOne</p>
+        <h1>Consulta operativa</h1>
+      </div>
+      <span class="status-pill">LOCAL</span>
+    </header>
+
+    <section class="panel" aria-labelledby="main-title">
+      <h2 id="main-title">Accion principal</h2>
+      <p>Ejecuta una validacion o consulta de negocio y muestra el resultado al usuario.</p>
+      <button id="actionButton" type="button">Ejecutar accion</button>
+      <div id="messageArea" class="message" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

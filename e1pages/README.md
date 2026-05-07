@@ -1,0 +1,17 @@
+﻿# E1 Pages
+
+Plantillas y snippets para crear E1 Pages de JD Edwards EnterpriseOne con HTML, CSS y JavaScript vanilla.
+
+## Reglas
+
+- Sin frameworks externos.
+- No incluir credenciales ni endpoints reales.
+- Preparar estados de carga, error y Ã©xito.
+- Mantener diseÃ±o responsive y empresarial.
+- Separar funciones de configuraciÃ³n, validaciÃ³n, llamadas y renderizado.
+
+## Plantillas disponibles
+
+- `basic-page`: pÃ¡gina sencilla con cabecera, card principal, acciÃ³n y mensajes.
+- `dashboard-page`: KPIs, filtros y tabla.
+- `orchestration-widget-page`: widget preparado para llamar a una orquestaciÃ³n.
