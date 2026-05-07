@@ -1,0 +1,4 @@
+interface:
+  display_name: "JDE ExternalForms"
+  short_description: "Build and review JDE External Forms with AIS."
+  default_prompt: "Use $jde-externalforms to implement or review a JD Edwards External Form or Personal Form with dual JDE/LOCAL execution, AIS DataService, FormService, AppStack, BSFN, and safe packaging patterns."

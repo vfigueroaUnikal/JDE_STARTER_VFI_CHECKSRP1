@@ -14,6 +14,8 @@ Este starter acelera el arranque de nuevos desarrollos JDE con una estructura cl
 - `e1pages/`: plantillas de E1 Pages, snippets de integraciÃ³n AIS y guÃ­as UX/UI.
 - `docs/`: checklists y guÃ­as de estÃ¡ndares, paso a producciÃ³n y uso de Codex.
 - `tests/`: payloads de ejemplo y documentaciÃ³n para pruebas manuales o semiautomatizadas.
+- `codex-skills/`: skills de Codex versionadas para uso compartido por el equipo.
+- `scripts/`: utilidades del starter, incluyendo instalaciÃ³n de skills.
 
 ## CÃ³mo usarlo en un nuevo proyecto JDE
 
@@ -23,6 +25,26 @@ Este starter acelera el arranque de nuevos desarrollos JDE con una estructura cl
 4. Sustituye nombres, campos y orquestaciones de ejemplo por identificadores reales.
 5. MantÃ©n credenciales, URLs sensibles y tokens fuera del repositorio.
 6. Documenta decisiones funcionales y tÃ©cnicas en `docs/`.
+
+Para E1 Pages integradas en JD Edwards como External Form o Personal Form, usa `e1pages/templates/jde-integrated-external-form/` y revisa `docs/checklist-e1page-integrada-jde.md`.
+
+## Skills de Codex para el equipo
+
+Este repositorio versiona skills reutilizables en `codex-skills/`.
+
+Para instalarlas o actualizarlas en el entorno local de Codex:
+
+```powershell
+.\scripts\install-skills.ps1
+```
+
+Para ver las skills disponibles:
+
+```powershell
+.\scripts\install-skills.ps1 -List
+```
+
+Consulta `docs/guia-inicio-proyecto-equipo.md` para el proceso completo de arranque de un nuevo proyecto y actualizaciÃ³n de skills.
 
 ## CÃ³mo aÃ±adir nuevas plantillas
 
