@@ -1,0 +1,354 @@
+:root {
+  --bg: #f3f6f8;
+  --surface: #ffffff;
+  --surface-soft: #f7fafc;
+  --text: #1f2933;
+  --muted: #64748b;
+  --border: #cfd8e3;
+  --border-strong: #9fb0c3;
+  --primary: #1d6f8f;
+  --primary-soft: #d9edf5;
+  --primary-strong: #15536c;
+  --warning-bg: #fff7df;
+  --warning-text: #73510d;
+  --danger-bg: #fdecec;
+  --danger-text: #9f1239;
+  --success-bg: #e7f6ee;
+  --success-text: #17633a;
+  --shadow: 0 10px 24px rgba(31, 41, 51, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.page-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.eyebrow,
+h1,
+h2 {
+  margin: 0;
+}
+
+.eyebrow {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.sheet-heading p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.status-pill {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 10px;
+  color: var(--muted);
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.client-strip {
+  display: grid;
+  grid-template-columns: minmax(240px, 1.8fr) repeat(2, minmax(160px, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.client-strip > div {
+  min-height: 72px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: var(--surface);
+  box-shadow: 0 4px 12px rgba(31, 41, 51, 0.05);
+}
+
+.client-strip strong {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.summary-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(140px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.summary-item {
+  min-height: 70px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: var(--surface);
+  box-shadow: 0 4px 12px rgba(31, 41, 51, 0.05);
+}
+
+.summary-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.summary-item strong {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.sheet-panel {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.sheet-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.secondary-button {
+  min-height: 36px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 0 14px;
+  background: var(--surface);
+  color: var(--primary-strong);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.secondary-button:hover,
+.secondary-button:focus-visible {
+  border-color: var(--primary);
+  outline: none;
+}
+
+.sheet-scroll {
+  width: 100%;
+  overflow: auto;
+}
+
+.excel-table {
+  width: 100%;
+  min-width: 980px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  user-select: none;
+}
+
+.excel-table caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.excel-table th,
+.excel-table td {
+  height: 44px;
+  border: 1px solid var(--border);
+}
+
+.excel-table th {
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.excel-table tfoot th,
+.excel-table tfoot td {
+  height: 48px;
+  background: #eef3f8;
+  color: var(--text);
+  font-size: 14px;
+  text-align: right;
+}
+
+.excel-table tfoot strong {
+  display: block;
+  padding: 0 10px;
+}
+
+.corner-cell,
+.row-header {
+  width: 52px;
+}
+
+.sheet-cell {
+  position: relative;
+  padding: 0;
+  background: #ffffff;
+}
+
+.readonly-cell {
+  background: #f8fafc;
+}
+
+.readonly-cell .cell-input {
+  color: #465568;
+  font-weight: 700;
+}
+
+.editable-cell {
+  background: #ffffff;
+}
+
+.sheet-cell.selected {
+  background: var(--primary-soft);
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+
+.sheet-cell.active-cell {
+  box-shadow: inset 0 0 0 3px var(--primary-strong);
+}
+
+.cell-input {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0 10px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: right;
+}
+
+.text-cell {
+  text-align: left;
+}
+
+.cell-input:focus {
+  outline: 2px solid var(--primary-strong);
+  outline-offset: -2px;
+  background: #ffffff;
+}
+
+.cell-input.invalid {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.sheet-cell .cell-input.formula-cell {
+  background: #d3d9e2;
+}
+
+.cell-input.formula-error {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  font-weight: 700;
+}
+
+.row-balanced .row-header {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.row-overallocated .row-header {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.ok-text {
+  color: var(--success-text);
+}
+
+.danger-text {
+  color: var(--danger-text);
+}
+
+.message {
+  min-height: 44px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.message.warning {
+  color: var(--warning-text);
+  background: var(--warning-bg);
+}
+
+@media (max-width: 760px) {
+  .page-shell {
+    width: min(100% - 20px, 1120px);
+    padding: 20px 0;
+  }
+
+  .page-header,
+  .sheet-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .summary-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .client-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 24px;
+  }
+
+  .summary-bar,
+  .client-strip {
+    grid-template-columns: 1fr;
+  }
+}

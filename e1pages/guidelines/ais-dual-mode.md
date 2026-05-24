@@ -61,6 +61,7 @@ const ENVIRONMENTS = {
 Reglas:
 
 - En `LOCAL`, construir o leer la URL AIS desde configuracion no sensible.
+- La URL base LOCAL debe incluir `/jderest`; el cliente debe concatenar endpoints `/v2/...`, por ejemplo `aisBaseUrlLocal + '/v2/dataservice'`.
 - En `JDE`, mostrar el entorno heredado de sesion.
 - Permitir cambio de entorno solo en `LOCAL`.
 - Persistir el entorno local en `?ENV=...` cuando sea util.
@@ -79,7 +80,21 @@ En `LOCAL`:
 - Autenticar con `tokenrequest`.
 - Enviar `deviceName`.
 - Reautenticar ante `401`, `403` o `444`.
+- Si `Recargar` debe validar credenciales frescas, limpiar token/password en memoria y pedir usuario/password antes de solicitar un nuevo token.
 - Mantener credenciales fuera de Git.
+
+## Log AIS
+
+Usar el visualizador canonico cuando se necesite diagnostico AIS:
+
+```html
+<div class="log-section">
+  <button type="button" class="log-toggle">Log AIS <span id="log-arrow"></span></button>
+  <pre id="ais-log" class="ais-log" style="display:none;"></pre>
+</div>
+```
+
+Cada entrada debe incluir URL o servicio bridge, JSON de llamada, JSON de retorno, estado, duracion y mensaje. Enmascarar recursivamente `password`, `pass`, `pwd`, `token` y `ps_token` antes de escribir en pantalla o consola.
 
 ## Informacion Visible
 
@@ -115,4 +130,5 @@ init()
 - `deviceName` se conserva en LOCAL.
 - Las credenciales locales no estan en Git.
 - El modal `(i)` cambia de comportamiento segun modo.
+- El log AIS no expone credenciales ni tokens y muestra URL, request y response cuando se activa diagnostico.
 - Los errores HTTP, AIS y funcionales se distinguen.

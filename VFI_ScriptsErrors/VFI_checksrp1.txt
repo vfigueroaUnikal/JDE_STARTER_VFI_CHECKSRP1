@@ -1,0 +1,108 @@
+1. Toma la estructura de la carpeta JDE_STARTER_EJEMPLO01, clonala y crea una una nueva llamada "JDE_STARTER_VFI_CHECKSRP1"
+2. Crea un nuevo e1page llamandolo "	"
+3. Añade a la E1 Page "VFI_CHECKSRP1" lo siguiente
+3.1 A la E1 Page creale un panel a ls izquierda que sea una estructura de arbol (El árbol debe soportar expand/collapse.) donde
+3.1.1 Su raiz contenga los campos Item (LITM) y su descripcion (DSC1). Puedes tomar de referencia la aplicacion P4101 con el formulario W4101E de JDE.
+3.1.2 Esta rama tendrá como hijo las sucursales/plantas (campo MCU) del articulo seleccionado, y debera imprimir el campo sucursal/planta (MCU) y su nombre (lo puedes recuperar 
+de la aplicacion P0006S según la MCU)
+3.1.2.1 Del listado de almacenes, debes identificar los que tenga el campo SPR1 único, es decir que no se repita (son distintos al resto) y debes mostrar a la izquierda
+del campo de almacen (MCU) un ícono de advertencia. Puede darse el caso que todos sean valores únicos y todos sean advertencias. Ahora bien, si solo hay una planta
+no debes mostrar el icono por que el valor a pesar de que es el único no es distinto. 
+
+3.2 Cuando seleccione un item del arbol, a mano de derecha de la pantalla deben aparecer (usa como referencia la aplicacion P4101 con el formulario W4101E )
+- Tipo de Linea (LNTY)
+- Tipo de Stock (STKT)
+- Código Largo (AITM)
+- Su Descripción (la puedes recuperar de la pantalla P40AITM dado el AITM y corresponde al campo DSC1)
+- El valor del campo SRP1
+- Descripcion del campo SRP1 (usa el GetUDC de la 41|S1) del valor SRP1
+
+3.2 Cuando seleccione un planta del arbol, a mano de derecha de la pantalla deben aparecer (usa como referencia la aplicacion P41026 con el formulario W41026E )
+- Tipo de Linea (LNTY)
+- Tipo de Stock (STKT)
+- El valor del campo SRP1
+- Descripcion del campo SRP1 (usa el GetUDC de la 41|S1) del valor SRP1
+
+3.3 A la derecha de la pantalla debes crear un boton para actualizar el SRP1 de todas las plantas/sucursal hijas del item seleccionado, y debe tomar el campo
+SRP1 del item como referencia. Esta actualización la realizaremos mediante el Orchestrator. Esta actualización debes filtrar en la P41026|W41026E por el ITEM,
+y en el GRID tendras el listado de sucursales plantas. Por cada sucursal planta seleccionas el registro del GRID y haces clik en la opcion Fila Category Codes (p41026|W41026G)
+y actualizas el valor del SRP1 de la sucusal/planta con el SRP1 del articulo siempre y cuando sean diferentes. Esto debe refescar la pantalla, mostrar toast de exito / error, mantenerl el item expanddido
+
+Se solicita que reicba como parametro el LITM y lo filtre en la pantalla y pinte el arbol con ese filtro aplicado
+
+Yo no pedi tener la necesidad de crear un ORCH. Pense que consultando la P4101 lo tienes. Puedes cambiarlo
+
+el ORCH_INV_UPDATE_BRANCH_SRP1 que use solo recibe como parametro el LITM 
+
+{
+  "itemLITM": "1001"
+}
+
+Y Su JSON de salida es de este tiipo
+
+{
+  "itemLITM": "1001",
+  "DREQ_INV_UPDATE_BRANCH_SEARCH_F4102": {
+    "tableId": "F4102",
+    "rowset": [
+      {
+        "Business Unit": "          30"
+      },
+      {
+        "Business Unit": "          70"
+      },
+      {
+        "Business Unit": "         D30"
+      },
+      {
+        "Business Unit": "         M30"
+      },
+      {
+        "Business Unit": "        7600"
+      },
+      {
+        "Business Unit": "       Q5100"
+      }
+    ],
+    "records": 6,
+    "moreRecords": false
+  },
+  "RULE_INV_UPDATE_BRANCH_Repeating": [
+    {
+      "continuedOnError": [
+        {
+          "step": "SREQ_INV_UPDATE_BRANCH_SRP1",
+          "message": "SREQ_INV_UPDATE_BRANCH_SRP1:\n(1) Field: Sales Category Code 3, Alias: SRP3, Table: F4102, Title: Error: not found in User Defined Code,  Description: ACM not found in User Defined Code 41 S3, Code-Control: 018A-15 \n(2) Field: Sub Section, Alias: SRP2, Table: F4102, Title: Error: not found in User Defined Code,  Description: FRM not found in User Defined Code 41 S2, Code-Control: 018A-14 \n(3) Field: Sales Catalog Section, Alias: SRP1, Table: F4102, Title: Error: not found in User Defined Code,  Description: BIK not found in User Defined Code 41 S1, Code-Control: 018A-13 \n",
+          "timeStamp": "2026-05-24T12:25:33.420+0000",
+          "userDefinedErrorText": "",
+          "type": "application"
+        }
+      ]
+    },
+    {},
+    {
+      "continuedOnError": [
+        {
+          "step": "SREQ_INV_UPDATE_BRANCH_SRP1",
+          "message": "SREQ_INV_UPDATE_BRANCH_SRP1:\n(1) Field: Sales Category Code 3, Alias: SRP3, Table: F4102, Title: Error: not found in User Defined Code,  Description: ACM not found in User Defined Code 41 S3, Code-Control: 018A-15 \n(2) Field: Sub Section, Alias: SRP2, Table: F4102, Title: Error: not found in User Defined Code,  Description: FRM not found in User Defined Code 41 S2, Code-Control: 018A-14 \n(3) Field: Sales Catalog Section, Alias: SRP1, Table: F4102, Title: Error: not found in User Defined Code,  Description: BIK not found in User Defined Code 41 S1, Code-Control: 018A-13 \n",
+          "timeStamp": "2026-05-24T12:25:34.734+0000",
+          "userDefinedErrorText": "",
+          "type": "application"
+        }
+      ]
+    },
+    {},
+    {},
+    {}
+  ],
+  "jde__status": "SUCCESS",
+  "jde__startTimestamp": "2026-05-24T12:25:32.473+0000",
+  "jde__endTimestamp": "2026-05-24T12:25:36.695+0000",
+  "jde__serverExecutionSeconds": 4.222
+}
+
+
+Genera el fichero Zip para importar VFI_CHECKSRP1 como 
+página clásica en JD Edwards teniendo en cuenta los ajustes incorporados en mi rama de trabajo. 
+Actualiza el número de versión para comprobar si estoy cargando en JDE la última
+

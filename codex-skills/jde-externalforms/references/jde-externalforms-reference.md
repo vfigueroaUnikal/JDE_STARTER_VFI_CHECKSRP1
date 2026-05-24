@@ -63,6 +63,15 @@ In `LOCAL`:
 
 ## AIS Reading Rules
 
+### Endpoints And Diagnostics
+
+- In `LOCAL`, the AIS base URL is the REST root and must include `/jderest`, for example `https://ais.example.com/jderest`; append endpoints as `/v2/tokenrequest`, `/v2/dataservice`, `/v2/formservice`, etc.
+- In `JDE`, do not construct the REST host manually; call the bridge helper such as `callAISServiceV2` and log it as a session bridge service when diagnostics are needed.
+- For troubleshooting, use the canonical collapsible `Log AIS` view: `log-section`, `log-toggle`, `ais-log`, chevron right/down, dark preformatted block.
+- Each AIS log entry should include URL/service, request JSON, response JSON, status, HTTP status when available, duration, and message.
+- Redact sensitive fields recursively before logging: `password`, `pass`, `pwd`, `token`, `ps_token`.
+- When a local refresh must validate fresh credentials, clear current token/password and force the credential modal before calling `/v2/tokenrequest` again.
+
 ### `DataService`
 
 Always read values through a helper such as:
@@ -274,6 +283,41 @@ Rules:
 - Use the exported `returnControlIDs` for destination data. Do not guess destination grid columns when a service request export provides them.
 - If an Orchestrator export and a server AIS log disagree with a hand-written payload, trust the working export/log.
 - Enable request/response logging while proving the flow, but redact credentials and tokens.
+
+### P0004A UDC Grid Via AppStack
+
+For `P0004A_W0004AA`, a validated `appstack open` pattern for UDC grids is:
+
+```json
+{
+  "formName": "P0004A_W0004AA",
+  "version": "ZJDE0001",
+  "action": "open",
+  "outputType": "VERSION2",
+  "formRequest": {
+    "maxPageSize": "100",
+    "returnControlIDs": "1[10,11]",
+    "formActions": [
+      { "command": "SetControlValue", "controlID": "16", "value": "<SY>" },
+      { "command": "SetControlValue", "controlID": "18", "value": "<RT>" },
+      { "command": "DoAction", "controlID": "22" }
+    ],
+    "formName": "P0004A_W0004AA",
+    "version": "ZJDE0001",
+    "formServiceAction": "R",
+    "bypassFormServiceEREvent": true
+  },
+  "stackId": 0,
+  "stateId": 0
+}
+```
+
+Read rows from `fs_P0004A_W0004AA.data.gridData.rowset`. The validated output keys are lowercase and JavaScript property access is case-sensitive:
+
+- Code: `z_KY_10.value`
+- Description: `z_DL01_11.value`
+
+Do not normalize these to uppercase keys such as `Z_KY_10` unless you also keep the lowercase keys as the primary lookup. If the prompt says `SY = 01` and `RT = 02`, set control `16` to `01` and control `18` to `02`.
 
 ### AppStack Execute
 
@@ -504,7 +548,7 @@ If closing returns visually to the caller and then the session expires, compare 
 Before generating the classic-page ZIP:
 
 1. Update the app version in code.
-2. Update the `?v=` parameters in `home.html`.
+2. Update the `?v=` parameters in `home.html` for `ais-client.js` and `main.js` only.
 3. Validate JavaScript syntax.
 4. Confirm `JDE` still reads environment and user from session.
 5. Confirm the environment selector only appears in `LOCAL`.
@@ -518,5 +562,15 @@ Before generating the classic-page ZIP:
 - `icons.js`
 - `stylesheet.css`
 - `assets/*` when referenced
+
+JDE import compatibility rules validated against `PERSONAL_FORM_PLANTILLA_V0`:
+
+- Keep `stylesheet.css`, `icons.js`, and `e1pagehelper.js` referenced without `?v=...`.
+- Use cache-busters like `20260515-02`, not dotted values such as `20260515.2`.
+- Use ZIP names without dots in the version segment, preferably `<PAGE_NAME>_JDE_yyyyMMdd-nn.zip`.
+- The ZIP must be flat: files at the root, no enclosing project folder.
+- Preserve this entry order when creating the archive: `home.html`, `e1pagehelper.js`, `ais-client.js`, `main.js`, `icons.js`, `stylesheet.css`, then `assets/*` if present.
+- Include runtime assets only unless a project specifically requires docs in the package.
+- A known-good ZIP shape is the normal compressed archive produced from a staging folder containing only the runtime files above.
 
 Treat `zipstage*` folders as temporary build output. Keep one known-good ZIP as the recovery baseline.

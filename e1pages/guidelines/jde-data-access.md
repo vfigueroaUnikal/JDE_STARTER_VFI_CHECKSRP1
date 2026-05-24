@@ -7,6 +7,8 @@ Guia para acceder a tablas, vistas, formularios y grids de JD Edwards desde E1 P
 - La UI no debe conocer detalles AIS de bajo nivel.
 - El cliente AIS debe concentrar `DataService`, `FormService`, autenticacion, entorno y normalizacion.
 - La UI debe llamar funciones de alto nivel: `loadSupplier`, `saveConfig`, `deleteRole`, `loadCatalogs`.
+- En `LOCAL`, configurar la base AIS con `/jderest` incluido y construir llamadas con endpoints `/v2/...`.
+- El cliente AIS debe poder emitir diagnostico seguro con URL, JSON de llamada y JSON de retorno, enmascarando credenciales y tokens.
 
 ## `DataService`
 
@@ -77,6 +79,23 @@ Reglas:
 - Revisar errores de formulario, no solo `sysErrors`.
 - No migrar formularios custom a `AppStack` sin validacion funcional.
 
+### P0004A Para UDCs
+
+Para leer codigos definidos por usuario desde `P0004A_W0004AA`, usar `AppStack` cuando el flujo validado sea la pantalla real. Patron probado:
+
+- `formName`: `P0004A_W0004AA`
+- `version`: `ZJDE0001`
+- `action`: `open`
+- `outputType`: `VERSION2`
+- `formRequest.returnControlIDs`: `1[10,11]`
+- `SetControlValue` control `16` para `SY`
+- `SetControlValue` control `18` para `RT`
+- `DoAction` control `22` para buscar
+- `stackId`: `0`
+- `stateId`: `0`
+
+La salida se lee en `fs_P0004A_W0004AA.data.gridData.rowset`. Para pintar el grid, usar `z_KY_10.value` como codigo y `z_DL01_11.value` como descripcion. Estas claves son sensibles a mayusculas/minusculas: `z_KY_10` y `z_DL01_11` no son equivalentes a `Z_KY_10` y `Z_DL01_11`.
+
 ## Cache Y Lecturas Frescas
 
 Tras altas, ediciones o borrados:
@@ -105,3 +124,14 @@ Distinguir:
 - verificacion no concluyente
 
 El mensaje al usuario debe ser accionable; el log tecnico debe conservar detalle no sensible.
+
+## Diagnostico AIS Seguro
+
+Cuando se investiguen errores de AIS, registrar:
+
+- URL completa o servicio bridge invocado.
+- JSON de llamada.
+- JSON de retorno.
+- estado, HTTP status si aplica, duracion y mensaje.
+
+Antes de pintar o registrar, enmascarar recursivamente `password`, `pass`, `pwd`, `token` y `ps_token`.

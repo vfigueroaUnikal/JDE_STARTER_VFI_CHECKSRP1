@@ -39,6 +39,7 @@ dist/
 build/
 out/
 coverage/
+*.zip
 
 # Exportaciones JDE locales o pruebas con datos reales
 exports/

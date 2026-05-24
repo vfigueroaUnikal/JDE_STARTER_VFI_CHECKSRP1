@@ -11,7 +11,7 @@ Este starter acelera el arranque de nuevos desarrollos JDE con una estructura cl
 - `prompts/`: instrucciones reutilizables para pedir a Codex creaciÃ³n, revisiÃ³n e integraciÃ³n de componentes JDE.
 - `groovy/`: plantillas, utilidades y ejemplos para scripts Groovy de Orchestrator Studio.
 - `orchestrations/`: guÃ­as para naming, patrones y tratamiento de errores en orquestaciones.
-- `e1pages/`: plantillas de E1 Pages, snippets de integraciÃ³n AIS y guÃ­as UX/UI.
+- `e1pages/`: plantillas, ejemplos de E1 Pages, snippets de integraciÃ³n AIS y guÃ­as UX/UI.
 - `docs/`: checklists y guÃ­as de estÃ¡ndares, paso a producciÃ³n y uso de Codex.
 - `tests/`: payloads de ejemplo y documentaciÃ³n para pruebas manuales o semiautomatizadas.
 - `codex-skills/`: skills de Codex versionadas para uso compartido por el equipo.
@@ -26,17 +26,27 @@ Este starter acelera el arranque de nuevos desarrollos JDE con una estructura cl
 5. MantÃ©n credenciales, URLs sensibles y tokens fuera del repositorio.
 6. Documenta decisiones funcionales y tÃ©cnicas en `docs/`.
 
-Para E1 Pages integradas en JD Edwards como External Form o Personal Form, usa `e1pages/templates/jde-integrated-external-form/` y revisa `docs/checklist-e1page-integrada-jde.md`.
+Para E1 Pages integradas en JD Edwards como External Form o Personal Form, clona por defecto `e1pages/examples/personal-form-plantilla-v0/`, que mantiene la apariencia de `PERSONAL_FORM_PLANTILLA_V0`. Usa `e1pages/templates/jde-integrated-external-form/` como base tecnica reutilizable y revisa `docs/checklist-e1page-integrada-jde.md`.
 
 ## Skills de Codex para el equipo
 
 Este repositorio versiona skills reutilizables en `codex-skills/`.
+
+Ademas, la skill `jde-e1pages` esta publicada en `.agents/skills/jde-e1pages/` para que Codex la detecte automaticamente al abrir este repositorio. Esta ubicacion evita depender de una skill instalada en "Personal" para el trabajo del equipo sobre este starter.
 
 Para instalarlas o actualizarlas en el entorno local de Codex:
 
 ```powershell
 .\scripts\install-skills.ps1
 ```
+
+Para sincronizar una skill al scope repo/equipo:
+
+```powershell
+.\scripts\install-skills.ps1 -SkillName jde-e1pages -RepoScope
+```
+
+El plugin corporativo esta empaquetado en `plugins/qualita-jde-e1pages/` y publicado en el marketplace local `.agents/plugins/marketplace.json`. Consulta `docs/guia-plugin-corporativo-codex.md` para instalarlo desde Codex y habilitarlo en la administracion del workspace.
 
 Para ver las skills disponibles:
 

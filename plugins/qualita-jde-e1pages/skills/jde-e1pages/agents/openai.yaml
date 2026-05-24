@@ -1,0 +1,4 @@
+interface:
+  display_name: "JDE E1 Pages"
+  short_description: "Build and review EnterpriseOne E1 Pages."
+  default_prompt: "Create, review, or improve a JD Edwards EnterpriseOne E1 Page using vanilla HTML, CSS, and JavaScript with safe AIS/Orchestrator integration patterns."

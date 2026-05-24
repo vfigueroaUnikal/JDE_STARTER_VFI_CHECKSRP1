@@ -12,11 +12,12 @@ Treat dual-mode behavior, AIS safety rules, visible context, and the `(i)` infor
 ## Quick Start
 
 1. Read local project guidance first if these files exist: `AGENTS.md`, `JDE_Base.md`, `README.md`, `INICIO_PROYECTO.md`.
-2. Identify the master parameter and how it enters the page in `JDE` and `LOCAL`.
-3. Classify each server interaction as `DataService`, BSFN, `FormService` query grid, `FormService` edit flow, `AppStack`, or CRUD.
-4. Keep AIS details inside the client layer, normally `ais-client.js`; keep UI logic in `main.js`; keep structure in `home.html`.
-5. Preserve the header, connection status, visible master context, and mandatory `(i)` modal.
-6. Validate syntax and packaging before considering the page ready.
+2. If the repo contains `e1pages/examples/personal-form-plantilla-v0/`, use it as the default clone source and preserve the `PERSONAL_FORM_PLANTILLA_V0` appearance.
+3. Identify the master parameter and how it enters the page in `JDE` and `LOCAL`.
+4. Classify each server interaction as `DataService`, BSFN, `FormService` query grid, `FormService` edit flow, `AppStack`, or CRUD.
+5. Keep AIS details inside the client layer, normally `ais-client.js`; keep UI logic in `main.js`; keep structure in `home.html`.
+6. Preserve the header, connection status, visible master context, and mandatory `(i)` modal.
+7. Validate syntax and packaging before considering the page ready.
 
 ## Non-Negotiable Rules
 
@@ -27,6 +28,7 @@ Treat dual-mode behavior, AIS safety rules, visible context, and the `(i)` infor
 - Allow a local fallback through query string or a test constant in `LOCAL`.
 - Authenticate with `tokenrequest` only in `LOCAL`.
 - Include `deviceName` in `LOCAL` AIS requests; do not send manual `token` or `deviceName` through the JDE bridge.
+- In `LOCAL`, define AIS REST base URLs with `/jderest` included, then append `/v2/tokenrequest`, `/v2/dataservice`, `/v2/formservice`, etc.
 - Resolve environment and user from the active JDE session when running inside `JDE`.
 - Allow environment switching only in `LOCAL`.
 - Keep the `(i)` icon visible in the header at all times, including a visual fallback if the SVG fails.
@@ -121,14 +123,18 @@ Rules:
 - Persist the chosen environment in the URL when that pattern exists in the project.
 - Reauthenticate on `401`, `403`, or `444`.
 - Keep `deviceName` in all `DataService`, `FormService`, BSFN, AppStack, and CRUD payloads.
+- If a refresh action must test fresh credentials, clear the current token/password and force the credential modal before requesting a new token.
 
 ## UI and UX Baseline
 
 - Keep a sticky header with application title, subtitle, `(i)` info button, and connection badge.
+- Preserve the canonical `PERSONAL_FORM_PLANTILLA_V0` appearance for cloned pages unless the user explicitly requests a redesign: sticky header, refresh action, context bar, enterprise panels, visible loading/error states, collapsible technical log, and modal layout.
 - Show the master record context visibly at the top.
 - Keep connection states explicit: `Conectando...`, `Conectado`, `Desconectado`.
 - Use the info modal to expose `Version`, `Usuario`, `Modo`, and `Entorno`.
 - In `LOCAL`, make environment editable from the info modal.
+- For AIS troubleshooting, use the canonical collapsible `Log AIS` block (`log-section`, `log-toggle`, `ais-log`) and include service URL, request JSON, response JSON, status and duration.
+- Redact sensitive fields recursively before logging: `password`, `pass`, `pwd`, `token`, `ps_token`.
 - In `JDE`, show the inherited environment as read-only and explain that it comes from the session.
 - Separate identification data from editable data in main edit modals.
 - Prefer assisted inputs for JDE codes such as `AN8`, `PA8`, `CO`, `KCO`, `KCOO`, and UDC-based lists.
@@ -138,8 +144,11 @@ Rules:
 - Run `node -c icons.js`.
 - Run `node -c ais-client.js`.
 - Run `node -c main.js`.
-- Update the visible app version and the `?v=` cache-busting parameters before generating the import ZIP.
+- Update the visible app version and the `?v=` cache-busting parameters before generating the import ZIP. The import pattern validated against `PERSONAL_FORM_PLANTILLA_V0` versions only `ais-client.js` and `main.js`; keep `stylesheet.css`, `icons.js`, and `e1pagehelper.js` referenced without query string.
+- Prefer cache-buster values compatible with proven JDE imports, such as `yyyyMMdd-nn` (`20260515-02`), rather than dotted values such as `20260515.2`.
 - Package only the runtime assets unless the user asks for documentation too.
+- Generate a flat ZIP with runtime files at the root, not inside a parent folder. The proven import pattern from `PERSONAL_FORM_PLANTILLA_V0` is a normal compressed ZIP containing only runtime assets.
+- Name import ZIPs without dots in the version segment, preferably `<PAGE_NAME>_JDE_yyyyMMdd-nn.zip`, and preserve runtime entry order: `home.html`, `e1pagehelper.js`, `ais-client.js`, `main.js`, `icons.js`, `stylesheet.css`.
 - Include every referenced image or static asset in the ZIP with the same relative path used by HTML/CSS, preferably under `assets/`.
 - Treat `zipstage*` folders as temporary build output, not as a source of truth.
 

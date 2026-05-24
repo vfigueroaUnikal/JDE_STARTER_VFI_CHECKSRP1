@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reparto bancario de facturas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">JD Edwards EnterpriseOne</p>
+        <h1>Reparto bancario de facturas pendientes</h1>
+      </div>
+      <span class="status-pill">LOCAL</span>
+    </header>
+
+    <section class="client-strip" aria-label="Cliente y limite de credito">
+      <div>
+        <span class="summary-label">Cliente</span>
+        <strong id="clientName">-</strong>
+      </div>
+      <div>
+        <span class="summary-label">Limite de credito</span>
+        <strong id="creditLimit">0</strong>
+      </div>
+      <div>
+        <span class="summary-label">Riesgo tras pendientes</span>
+        <strong id="creditAvailable">0</strong>
+      </div>
+    </section>
+
+    <section class="summary-bar" aria-label="Resumen del reparto">
+      <div class="summary-item">
+        <span class="summary-label">Pendiente total</span>
+        <strong id="totalPending">0</strong>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Distribuido</span>
+        <strong id="totalAllocated">0</strong>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Por distribuir</span>
+        <strong id="allocationGap">0</strong>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Seleccion</span>
+        <strong id="selectedSum">0</strong>
+      </div>
+    </section>
+
+    <section class="sheet-panel" aria-labelledby="sheetTitle">
+      <div class="sheet-heading">
+        <div>
+          <h2 id="sheetTitle">Facturas y bancos</h2>
+          <p>Introduce importes manualmente en los bancos. Puedes usar formulas en las celdas editables.</p>
+        </div>
+        <button id="clearSelectionButton" class="secondary-button" type="button">Limpiar seleccion</button>
+      </div>
+
+      <div class="sheet-scroll" role="region" aria-label="Reparto editable de 10 facturas entre 5 bancos" tabindex="0">
+        <table id="excelTable" class="excel-table">
+          <caption>Reparto bancario manual de facturas pendientes</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="corner-cell"></th>
+              <th scope="col">Factura</th>
+              <th scope="col">Pendiente</th>
+              <th scope="col">Banco Norte</th>
+              <th scope="col">Banco Iberia</th>
+              <th scope="col">Banco Atlas</th>
+              <th scope="col">Banco Delta</th>
+              <th scope="col">Banco Sol</th>
+            </tr>
+          </thead>
+          <tbody id="sheetBody"></tbody>
+          <tfoot id="sheetFoot"></tfoot>
+        </table>
+      </div>
+
+      <div id="messageArea" class="message" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

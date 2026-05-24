@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VFI_CHECKSRP1</title>
+    <link rel="stylesheet" href="stylesheet.css">
+</head>
+<body>
+    <main class="page-shell">
+        <header class="app-header">
+            <div>
+                <p class="eyebrow">JD Edwards EnterpriseOne</p>
+                <h1>VFI_CHECKSRP1</h1>
+                <p class="subtitle">Revision y sincronizacion de SRP1 entre maestro de articulo y sucursal/planta.</p>
+            </div>
+            <div class="header-actions">
+                <span id="connectionBadge" class="badge">Inicializando</span>
+                <button id="refreshButton" class="icon-button" type="button" title="Recargar datos" aria-label="Recargar datos">R</button>
+                <button id="infoButton" class="icon-button" type="button" title="Informacion" aria-label="Informacion">i</button>
+            </div>
+        </header>
+
+        <section class="context-bar" aria-label="Filtros">
+            <label for="itemFilter">Item</label>
+            <input id="itemFilter" type="text" autocomplete="off" placeholder="LITM o descripcion">
+            <button id="searchButton" type="button">Buscar</button>
+            <span id="summaryText" class="summary">Sin datos cargados</span>
+        </section>
+
+        <section id="localConnectionPanel" class="local-connection" aria-label="Conexion local AIS" hidden>
+            <form id="localConnectionForm" autocomplete="off">
+                <div class="connection-grid">
+                    <label for="localAisUrl">AIS URL</label>
+                    <input id="localAisUrl" type="url" inputmode="url" placeholder="https://ais.example.com/jderest" autocomplete="off" required>
+                    <label for="localEnvironment">Entorno</label>
+                    <input id="localEnvironment" type="text" placeholder="DV920" autocomplete="off">
+                    <label for="localUser">Usuario</label>
+                    <input id="localUser" type="text" autocomplete="username" required>
+                    <label for="localPassword">Clave</label>
+                    <input id="localPassword" type="password" autocomplete="current-password" required>
+                </div>
+                <div class="connection-actions">
+                    <span id="localConnectionStatus">Modo LOCAL: introduce tus datos para consultar AIS.</span>
+                    <button id="localConnectButton" type="submit">Conectar AIS</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="messageArea" class="message-area" aria-live="polite"></section>
+
+        <section class="workspace" aria-label="Revision SRP1">
+            <aside class="tree-panel" aria-label="Arbol de articulos y sucursales">
+                <div class="panel-title">
+                    <h2>Items y sucursales</h2>
+                    <span id="treeCount">0</span>
+                </div>
+                <div id="loadingState" class="state-box">Cargando informacion...</div>
+                <div id="emptyState" class="state-box" hidden>No hay articulos para mostrar.</div>
+                <div id="treeRoot" class="tree-root" role="tree"></div>
+            </aside>
+
+            <section class="detail-panel" aria-label="Detalle seleccionado">
+                <div class="panel-title detail-title">
+                    <div>
+                        <h2 id="detailTitle">Seleccione un item o sucursal</h2>
+                        <p id="detailSubtitle">El detalle aparece al elegir un nodo del arbol.</p>
+                    </div>
+                    <button id="syncButton" type="button" disabled>Actualizar SRP1 plantas</button>
+                </div>
+
+                <dl id="detailGrid" class="detail-grid">
+                    <div><dt>Tipo de Linea</dt><dd id="fieldLnty">-</dd></div>
+                    <div><dt>Tipo de Stock</dt><dd id="fieldStkt">-</dd></div>
+                    <div data-item-only><dt>Codigo Largo</dt><dd id="fieldAitm">-</dd></div>
+                    <div data-item-only><dt>Descripcion codigo largo</dt><dd id="fieldAitmDescription">-</dd></div>
+                    <div><dt>SRP1</dt><dd id="fieldSrp1">-</dd></div>
+                    <div><dt>Descripcion SRP1</dt><dd id="fieldSrp1Description">-</dd></div>
+                </dl>
+
+                <section class="sync-preview" aria-label="Vista previa de actualizacion">
+                    <div class="panel-title">
+                        <h2>Plantas hijas</h2>
+                        <span id="syncStatus">Seleccione un item</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Sucursal/Planta</th>
+                                    <th>Nombre</th>
+                                    <th>SRP1 actual</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="branchRows">
+                                <tr><td colspan="4">Sin seleccion.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="log-section">
+                    <button id="logToggle" class="log-toggle" type="button">Log AIS <span id="logArrow">+</span></button>
+                    <pre id="aisLog" class="ais-log" hidden></pre>
+                </section>
+            </section>
+        </section>
+    </main>
+
+    <div id="toastHost" class="toast-host" aria-live="polite"></div>
+
+    <dialog id="infoDialog" class="info-dialog">
+        <form method="dialog">
+            <header>
+                <h2>Informacion de ejecucion</h2>
+                <button class="icon-button" value="close" aria-label="Cerrar">x</button>
+            </header>
+            <dl class="info-grid">
+                <div><dt>Pagina</dt><dd>VFI_CHECKSRP1</dd></div>
+                <div><dt>Version pagina</dt><dd>20260524-07</dd></div>
+                <div><dt>Modo</dt><dd id="infoMode">-</dd></div>
+                <div><dt>Entorno</dt><dd id="infoEnvironment">-</dd></div>
+                <div><dt>Usuario</dt><dd id="infoUser">-</dd></div>
+                <div><dt>Version AIS Client</dt><dd id="infoVersion">-</dd></div>
+            </dl>
+            <p class="dialog-note">La carga del arbol usa AIS DataService. La actualizacion de SRP1 requiere alinear la orquestacion publicada.</p>
+        </form>
+    </dialog>
+
+    <script src="e1pagehelper.js"></script>
+    <script src="ais-client.js?v=20260524-07"></script>
+    <script src="icons.js"></script>
+    <script src="main.js?v=20260524-07"></script>
+</body>
+</html>

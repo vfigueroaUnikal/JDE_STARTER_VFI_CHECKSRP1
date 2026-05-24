@@ -12,6 +12,7 @@ Use this skill to build and maintain E1 Pages for JD Edwards EnterpriseOne with 
 1. Read `AGENTS.md` in the active repo and follow project-specific JDE rules.
 2. Inspect `e1pages/README.md`, `e1pages/guidelines/`, `e1pages/templates/`, and `e1pages/snippets/` when those paths exist.
 3. Choose the smallest suitable starting point:
+   - `e1pages/examples/personal-form-plantilla-v0/` by default for Personal Forms, External Forms, or embedded JDE pages that should start from the canonical `PERSONAL_FORM_PLANTILLA_V0` appearance.
    - `basic-page` for a simple operational page.
    - `dashboard-page` for KPIs, filters, and tables.
    - `orchestration-widget-page` for AIS/Orchestrator interaction.
@@ -39,6 +40,7 @@ Also prefer local repo files when present:
 - `e1pages/guidelines/ais-dual-mode.md`
 - `e1pages/guidelines/jde-data-access.md`
 - `e1pages/guidelines/jde-external-form-ux.md`
+- `e1pages/examples/personal-form-plantilla-v0/`
 - `e1pages/templates/jde-integrated-external-form/`
 - `e1pages/snippets/*.js`
 - `prompts/crear-e1page.md`
@@ -49,10 +51,14 @@ Also prefer local repo files when present:
 
 - Use semantic, accessible HTML.
 - Use responsive CSS with a sober enterprise UI.
+- For Personal Forms, External Forms, or embedded JDE pages, preserve the canonical `PERSONAL_FORM_PLANTILLA_V0` visual baseline unless the user explicitly asks for a different design: sticky header, `(i)` modal, refresh action, connection badge, master context bar, enterprise panels, visible states, collapsible technical log, and modal structure.
 - Use JavaScript modules-by-function in plain files; avoid global sprawl.
 - Centralize non-sensitive config in a clear object.
 - Never hardcode credentials, tokens, real AIS URLs, or internal hostnames.
+- In `LOCAL`, AIS REST base URLs must include `/jderest` and endpoints are appended as `/v2/...`; e.g. `https://ais.example.com/jderest` + `/v2/dataservice`.
 - For embedded JDE pages, preserve dual `JDE`/`LOCAL` behavior, keep `deviceName` in `LOCAL`, and do not send manual tokens through the JDE bridge.
+- For AIS troubleshooting, preserve the canonical collapsible `Log AIS` viewer pattern: `log-section`, `log-toggle`, `ais-log`, chevron open/close, dark preformatted output, URL, request JSON, response JSON, duration and status.
+- Mask `password`, `pass`, `pwd`, `token`, and `ps_token` recursively before writing logs or UI diagnostics.
 - Validate all user inputs before calling AIS or an orchestration.
 - Return and handle JSON-friendly structures.
 - Translate technical errors into actionable user messages while preserving useful diagnostics for developers.

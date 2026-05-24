@@ -12,6 +12,7 @@ Datos necesarios:
 
 Requisitos:
 
+- Si la pagina se clona desde `PERSONAL_FORM_PLANTILLA_V0` o `e1pages/examples/personal-form-plantilla-v0/`, preservar su aspecto base: cabecera, contexto maestro, modal `(i)`, estados, paneles, botones y modales.
 - Separar configuraciÃ³n, construcciÃ³n de payload, llamada y renderizado.
 - No incluir credenciales ni URLs sensibles.
 - Gestionar errores HTTP, errores AIS y errores funcionales.

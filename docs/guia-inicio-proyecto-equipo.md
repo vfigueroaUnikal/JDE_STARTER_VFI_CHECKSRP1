@@ -80,6 +80,20 @@ Las skills versionadas viven dentro del repositorio en:
 codex-skills/
 ```
 
+La skill `jde-e1pages` tambien vive en:
+
+```text
+.agents/skills/jde-e1pages/
+```
+
+Esa ruta es la fuente repo/equipo: Codex la detecta al abrir el repositorio y la pone disponible para cualquier usuario que trabaje dentro del starter, sin instalarla en "Personal".
+
+Para sincronizar skills desde `codex-skills/` hacia `.agents/skills/`:
+
+```powershell
+.\scripts\install-skills.ps1 -SkillName jde-e1pages -RepoScope
+```
+
 Para instalarlas en el entorno local de Codex:
 
 ```powershell
@@ -129,6 +143,30 @@ git pull
 
 El instalador reemplaza la copia local de cada skill por la version del repositorio. Si un desarrollador ha hecho cambios locales en `%USERPROFILE%\.codex\skills`, debe pasarlos primero a `codex-skills/` y subirlos a Git mediante una rama y pull request.
 
+## Publicar una skill a nivel organizacion
+
+Usar este criterio:
+
+- Para este repositorio y sus proyectos derivados: mantener la skill en `.agents/skills/<skill>/`.
+- Para uso personal en cualquier repositorio: instalar en `%USERPROFILE%\.codex\skills`.
+- Para distribuirla de forma reutilizable fuera de un repo concreto, o combinarla con integraciones, empaquetarla como plugin de Codex y publicarlo segun el proceso de administracion de la organizacion.
+- Este starter ya incluye el plugin `plugins/qualita-jde-e1pages/` y el marketplace `.agents/plugins/marketplace.json`.
+
+El flujo recomendado para la skill JDE E1 Pages es:
+
+1. Editar primero `codex-skills/jde-e1pages/`.
+2. Sincronizar los cambios en `.agents/skills/jde-e1pages/`:
+
+```powershell
+.\scripts\install-skills.ps1 -SkillName jde-e1pages -RepoScope
+```
+
+3. Probar en una sesion nueva de Codex dentro del repositorio.
+4. Subir los cambios por pull request.
+5. Si debe estar disponible fuera del starter, crear un plugin corporativo que incluya la skill.
+
+La guia detallada de plugin corporativo esta en `docs/guia-plugin-corporativo-codex.md`.
+
 ## Flujo recomendado para evolucionar skills en equipo
 
 1. Crear una rama:
@@ -139,17 +177,23 @@ git checkout -b feature/mejora-skill-e1pages
 
 2. Editar la skill dentro de `codex-skills/<nombre-skill>/`.
 
-3. Instalarla localmente para probarla:
+3. Si la skill debe estar disponible a nivel repo/equipo, sincronizarla tambien en `.agents/skills/<nombre-skill>/`:
+
+```powershell
+.\scripts\install-skills.ps1 -SkillName <nombre-skill> -RepoScope
+```
+
+4. Instalarla localmente para probarla si hace falta usarla fuera del repo:
 
 ```powershell
 .\scripts\install-skills.ps1 -SkillName <nombre-skill>
 ```
 
-4. Abrir una nueva sesion de Codex y probarla con un caso realista.
+5. Abrir una nueva sesion de Codex y probarla con un caso realista.
 
-5. Revisar que la skill no contiene credenciales, rutas personales innecesarias ni informacion sensible.
+6. Revisar que la skill no contiene credenciales, rutas personales innecesarias ni informacion sensible.
 
-6. Subir cambios a Git:
+7. Subir cambios a Git:
 
 ```powershell
 git add codex-skills docs scripts
@@ -157,7 +201,7 @@ git commit -m "Actualiza skills de Codex para JDE"
 git push -u origin feature/mejora-skill-e1pages
 ```
 
-7. Crear pull request para revision del equipo.
+8. Crear pull request para revision del equipo.
 
 ## Uso recomendado en Codex
 

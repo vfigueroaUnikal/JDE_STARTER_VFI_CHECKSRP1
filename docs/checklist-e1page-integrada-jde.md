@@ -22,6 +22,7 @@ Usar antes de entregar una E1 Page, Personal Form o External Form embebida en JD
 
 ## UX
 
+- Si parte de una Personal Form o External Form, conserva el aspecto de `PERSONAL_FORM_PLANTILLA_V0` usando `e1pages/examples/personal-form-plantilla-v0/` como referencia canonica.
 - La cabecera muestra contexto maestro.
 - El boton `(i)` es visible.
 - El modal `(i)` muestra version, usuario, modo y entorno.
@@ -50,7 +51,8 @@ node -c main.js
 Actualizar antes de empaquetar:
 
 - version visible de la app.
-- parametros `?v=` de scripts y CSS.
+- parametros `?v=` de `ais-client.js` y `main.js` con formato `yyyyMMdd-nn`, por ejemplo `20260515-03`.
+- `stylesheet.css`, `icons.js` y `e1pagehelper.js` deben referenciarse sin cache-buster.
 - assets referenciados por HTML/CSS.
 
 ZIP runtime esperado:
@@ -64,3 +66,11 @@ icons.js
 stylesheet.css
 assets/* si aplica
 ```
+
+Reglas de importacion JDE validadas contra `PERSONAL_FORM_PLANTILLA_V0`:
+
+- El ZIP debe ser plano, sin carpeta contenedora.
+- El nombre recomendado es `<PAGE_NAME>_JDE_yyyyMMdd-nn.zip`; no usar puntos en el segmento de version.
+- Orden de entradas recomendado: `home.html`, `e1pagehelper.js`, `ais-client.js`, `main.js`, `icons.js`, `stylesheet.css`.
+- No incluir documentacion, `.git`, staging ni fuentes auxiliares salvo peticion expresa.
+- Generar desde una carpeta temporal que contenga solo los ficheros runtime.

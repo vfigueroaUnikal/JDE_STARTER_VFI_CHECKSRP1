@@ -1,0 +1,38 @@
+{
+  "name": "qualita-jde-e1pages",
+  "version": "1.0.0",
+  "description": "Workflows JDE EnterpriseOne para crear, revisar e integrar E1 Pages, Personal Forms, External Forms, AIS Server y Orchestrator.",
+  "author": {
+    "name": "Qualita",
+    "url": "https://www.qualita.es"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "jde",
+    "enterpriseone",
+    "e1-pages",
+    "ais",
+    "orchestrator",
+    "personal-forms",
+    "external-forms"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Qualita JDE E1 Pages",
+    "shortDescription": "Crea y revisa E1 Pages de JD Edwards con patrones seguros de AIS y Orchestrator.",
+    "longDescription": "Plugin corporativo para workflows de JD Edwards EnterpriseOne: E1 Pages vanilla, Personal Forms, External Forms, ejecucion dual JDE/LOCAL, AIS Server, Orchestrator, UX empresarial y checklist de seguridad.",
+    "developerName": "Qualita",
+    "category": "Engineering",
+    "capabilities": [
+      "Skills",
+      "Code generation",
+      "Code review"
+    ],
+    "defaultPrompt": [
+      "Usa Qualita JDE E1 Pages para crear una Personal Form a partir de PERSONAL_FORM_PLANTILLA_V0.",
+      "Revisa esta E1 Page de JD Edwards buscando riesgos de seguridad, AIS, UX y compatibilidad con JDE.",
+      "Integra esta E1 Page con una orquestacion de JD Edwards sin credenciales ni endpoints sensibles."
+    ],
+    "brandColor": "#175CD3"
+  }
+}

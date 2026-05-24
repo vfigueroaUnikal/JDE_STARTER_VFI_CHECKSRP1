@@ -1,0 +1,20 @@
+{
+  "name": "qualita-codex-plugins",
+  "interface": {
+    "displayName": "Qualita Codex Plugins"
+  },
+  "plugins": [
+    {
+      "name": "qualita-jde-e1pages",
+      "source": {
+        "source": "local",
+        "path": "./plugins/qualita-jde-e1pages"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Engineering"
+    }
+  ]
+}

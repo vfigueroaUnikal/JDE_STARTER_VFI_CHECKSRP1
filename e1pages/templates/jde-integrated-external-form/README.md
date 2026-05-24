@@ -1,9 +1,11 @@
 # JDE Integrated External Form
 
-Plantilla base para E1 Pages, Personal Forms o External Forms embebidos en JD Edwards EnterpriseOne con ejecucion dual:
+Plantilla base tecnica para E1 Pages, Personal Forms o External Forms embebidos en JD Edwards EnterpriseOne con ejecucion dual:
 
 - `JDE`: ejecutado dentro de EnterpriseOne mediante bridge.
 - `LOCAL`: ejecutado en navegador local contra AIS Server para desarrollo.
+
+Para clonar una pagina funcional nueva con el aspecto canonico de `PERSONAL_FORM_PLANTILLA_V0`, usar primero `e1pages/examples/personal-form-plantilla-v0/`. Esta carpeta conserva esta misma estructura visual como ejemplo listo para adaptar.
 
 ## Archivos
 
@@ -43,3 +45,12 @@ icons.js
 stylesheet.css
 assets/* si existen referencias
 ```
+
+Reglas de compatibilidad JDE:
+
+- Generar un ZIP plano, sin carpeta raiz intermedia.
+- Incluir solo assets runtime salvo que el proyecto pida documentacion.
+- Referenciar `stylesheet.css`, `icons.js` y `e1pagehelper.js` sin `?v=`.
+- Usar cache-busters `yyyyMMdd-nn` solo en `ais-client.js` y `main.js`.
+- Nombrar el ZIP como `<PAGE_NAME>_JDE_yyyyMMdd-nn.zip`, sin puntos en la version.
+- Mantener el orden de entradas: `home.html`, `e1pagehelper.js`, `ais-client.js`, `main.js`, `icons.js`, `stylesheet.css`.

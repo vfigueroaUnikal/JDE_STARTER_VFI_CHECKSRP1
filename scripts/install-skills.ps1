@@ -1,5 +1,6 @@
 param(
     [string[]]$SkillName = @(),
+    [switch]$RepoScope,
     [switch]$List
 )
 
@@ -7,7 +8,11 @@ $ErrorActionPreference = "Stop"
 
 $repoRoot = Resolve-Path (Join-Path $PSScriptRoot "..")
 $sourceRoot = Join-Path $repoRoot "codex-skills"
-$targetRoot = Join-Path $env:USERPROFILE ".codex\skills"
+$targetRoot = if ($RepoScope) {
+    Join-Path $repoRoot ".agents\skills"
+} else {
+    Join-Path $env:USERPROFILE ".codex\skills"
+}
 
 if (-not (Test-Path -LiteralPath $sourceRoot)) {
     throw "No se encontro la carpeta de skills versionadas: $sourceRoot"
@@ -57,4 +62,8 @@ foreach ($skill in $selectedSkills) {
     Write-Host "Skill instalada:" $skill.Name
 }
 
-Write-Host "Instalacion completada en:" $targetRoot
+if ($RepoScope) {
+    Write-Host "Sincronizacion repo/equipo completada en:" $targetRoot
+} else {
+    Write-Host "Instalacion personal completada en:" $targetRoot
+}
